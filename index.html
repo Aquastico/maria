@@ -1,43 +1,98 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Question</title>
+<title>💗</title>
+
 <style>
-body{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    font-family:Arial;
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    font-family: Arial, sans-serif;
 }
-button{
-    padding:10px 20px;
-    margin:10px;
+
+.card {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
-#yes{
-    position:absolute;
+
+h1 {
+    color: #ff6fae;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+}
+
+#yes {
+    background: #ff6fae;
+    color: white;
+    cursor: pointer;
+}
+
+#yes:hover {
+    transform: scale(1.05);
+}
+
+/* NO is fake button */
+#no {
+    background: #ffd1e8;
+    color: #b30059;
+    position: absolute;
+    pointer-events: none; /* 👈 NOT CLICKABLE */
 }
 </style>
 </head>
+
 <body>
 
-<h1>Do you hate me?</h1>
+<div class="card">
+    <h1>Do you love me? 💗</h1>
 
-<button id="yes">Yes</button>
-<button onclick="love()">No ❤️</button>
+    <button id="yes" onclick="love()">Yes 💞</button>
+    <button id="no">No 🙈</button>
+</div>
 
 <script>
-const yes = document.getElementById("yes");
+const no = document.getElementById("no");
 
-yes.addEventListener("mouseover", () => {
-    yes.style.left = Math.random() * (window.innerWidth - 100) + "px";
-    yes.style.top = Math.random() * (window.innerHeight - 50) + "px";
+// initial position
+no.style.left = "55%";
+no.style.top = "55%";
+
+document.addEventListener("mousemove", (e) => {
+    const rect = no.getBoundingClientRect();
+
+    const dx = e.clientX - rect.left;
+    const dy = e.clientY - rect.top;
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    // if mouse gets close → move away slightly
+    if (distance < 120) {
+        const moveX = (Math.random() - 0.5) * 80;
+        const moveY = (Math.random() - 0.5) * 80;
+
+        no.style.left = (rect.left + moveX) + "px";
+        no.style.top = (rect.top + moveY) + "px";
+    }
 });
 
 function love(){
-    document.body.innerHTML =
-    "<h1>I knew it 😌❤️</h1>";
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <h1 style="color:#ff6fae;">I knew it 😌💗</h1>
+        </div>
+    `;
 }
 </script>
 
